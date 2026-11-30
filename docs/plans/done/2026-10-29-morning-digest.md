@@ -1,8 +1,9 @@
 ---
 plan: morning-digest
-status: ready
+status: done
 owner: rook
 opened: 2026-10-29
+closed: 2026-11-30
 ---
 
 # Morning digest
@@ -77,3 +78,18 @@ page again with `LANE_MARKER` unset (the banner reads "no marker set") and uploa
 link. Move this plan to `docs/plans/done/` with its issue list.
 
 Done when: the preview link no longer shows the lane marker.
+
+## Issues
+
+| # | Issue | Blocked by | Worker | Closed |
+|---|-------|-----------|--------|--------|
+| 1 | Run log reader | — | codex · claude-opus-5-5 · low | 2026-11-30 |
+| 2 | Digest page | #1 | codex · claude-sonnet-5-5 · medium | 2026-11-30 |
+| 3 | Digest JSON | #1 | codex · claude-haiku-5-5 · medium | 2026-11-30 |
+| 4 | Board link | #1, #2 | codex · claude-sonnet-5-5 · medium | 2026-11-30 |
+| 5 | Route tests | #2, #3 | codex · claude-haiku-5-5 · medium | 2026-11-30 |
+| 6 | Preview for review | #2 | codex · claude-opus-5-5 · default | 2026-11-30 |
+| 7 | Clean up | #6 | codex · claude-opus-5-5 · default | 2026-11-30 |
+
+#6 was closed once before the reviewer had looked and reopened until the review was in.
+
