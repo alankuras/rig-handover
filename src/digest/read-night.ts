@@ -61,11 +61,23 @@ function toRow(job: string, lines: RunLine[]): DigestRow {
 }
 
 export const readNight: ReadNight = (runsDir, night) => {
+  return readNightLines(runsDir, night)?.night ?? null;
+};
+
+export type StatusCounts = Record<RunStatus, number>;
+
+// Lines per status for one night (parsed lines only), or null when there is no log.
+export function countStatuses(runsDir: string, night: string): StatusCounts | null {
+  return readNightLines(runsDir, night)?.counts ?? null;
+}
+
+function readNightLines(runsDir: string, night: string) {
   if (!NIGHT_PATTERN.test(night)) return null;
   const file = join(runsDir, `${night}.jsonl`);
   if (!existsSync(file)) return null;
 
   const linesByJob = new Map<string, RunLine[]>();
+  const counts: StatusCounts = { ok: 0, retry: 0, fail: 0 };
   let badLines = 0;
   for (const text of readFileSync(file, 'utf8').split(/\r?\n/)) {
     if (text.trim() === '') continue;
@@ -77,9 +89,10 @@ export const readNight: ReadNight = (runsDir, night) => {
     const jobLines = linesByJob.get(line.job) ?? [];
     jobLines.push(line);
     linesByJob.set(line.job, jobLines);
+    counts[line.status] += 1;
   }
 
   const rows = [...linesByJob].map(([job, lines]) => toRow(job, lines));
   rows.sort((a, b) => (a.job < b.job ? -1 : a.job > b.job ? 1 : 0));
-  return { night, rows, badLines };
-};
+  return { night: { night, rows, badLines }, counts };
+}
